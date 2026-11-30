@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/planner.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">▤</span> Study Planner</a>
+      <nav aria-label="Main navigation">
+        <a data-view="overview" href="#overview"><span aria-hidden="true">▦</span> Overview</a>
+        <a data-view="exams" href="#exams"><span aria-hidden="true">▣</span> Exams</a>
+        <a data-view="tasks" href="#tasks"><span aria-hidden="true">☷</span> Study tasks</a>
+      </nav>
+    </aside>
+    <main>
+      <header class="top">
+        <div><p class="date-label" id="current-date"></p><h1 id="page-title">Overview</h1></div>
+        <div class="actions">
+          <button class="button secondary" data-add="exam"><span aria-hidden="true">＋</span> Add exam</button>
+          <button class="button primary" data-add="task"><span aria-hidden="true">＋</span> Add task</button>
+        </div>
+      </header>
+      <p id="notice" role="status" hidden></p>
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-label">NEXT EXAM</p>
+          <h2 id="hero-title">Your exam prep starts here</h2>
+          <p id="hero-detail">Add an exam to see your countdown and plan what to study.</p>
+          <button id="hero-action" class="hero-button" data-add="exam">Add your first exam <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="paper paper-back"></div><div class="paper paper-front"><span></span><i></i><i></i><i></i></div></div>
+      </section>
+      <section class="stats" id="stats" aria-label="Study statistics">
+        <div class="stat"><span class="stat-icon green" aria-hidden="true">▣</span><div><span>Upcoming exams</span><strong id="exam-count">0</strong></div></div>
+        <div class="stat"><span class="stat-icon yellow" aria-hidden="true">◷</span><div><span>Study time left</span><strong id="time-left">0m</strong></div></div>
+        <div class="stat"><span class="stat-icon pink" aria-hidden="true">✓</span><div><span>Tasks completed</span><strong id="task-count">0 / 0</strong></div></div>
+      </section>
+      <div class="boards" id="boards">
+        <div class="study-column" id="study-column">
+          <section class="panel calendar" id="calendar" aria-labelledby="week-label">
+            <div class="panel-heading">
+              <h2 id="week-label">Study week</h2>
+              <div class="week-actions">
+                <button class="icon-button" id="previous-week" aria-label="Previous week">‹</button>
+                <button class="icon-button" id="next-week" aria-label="Next week">›</button>
+              </div>
+            </div>
+            <p class="week-range" id="week-range"></p>
+            <div class="days" id="days"></div>
+          </section>
+          <section class="panel" id="task-panel" aria-labelledby="task-label">
+            <div class="panel-heading"><h2 id="task-label">Study tasks</h2><button class="text-button" id="all-dates" hidden>All dates</button></div>
+            <div class="tabs" id="task-filters" aria-label="Task status">
+              <button data-filter="all" aria-pressed="true">All</button>
+              <button data-filter="pending" aria-pressed="false">To do</button>
+              <button data-filter="done" aria-pressed="false">Done</button>
+            </div>
+            <div id="task-list"></div>
+          </section>
+        </div>
+        <section class="panel exam-panel" id="exam-panel" aria-labelledby="exam-label">
+          <div class="panel-heading"><h2 id="exam-label">Exams</h2><button class="text-button" data-add="exam">+ Add</button></div>
+          <div id="exam-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="editor-form">
+      <div class="panel-heading"><h2 id="editor-title"></h2><button class="icon-button" type="button" id="close-editor" aria-label="Close">×</button></div>
+      <p id="form-error" role="alert" hidden></p>
+      <div class="form-fields" id="form-fields"></div>
+      <div class="dialog-actions">
+        <button class="button delete" id="delete-item" type="button" hidden>Delete</button>
+        <button class="button secondary" id="cancel-editor" type="button">Cancel</button>
+        <button class="button primary" type="submit" id="save-item">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="exam-fields">
+    <label>Course code<input name="course" placeholder="e.g. CPS305" maxlength="16" required></label>
+    <label>Exam name<input name="title" placeholder="e.g. Programming Paradigms Final" maxlength="80" required></label>
+    <label>Exam date<input name="exam_date" type="date" required></label>
+  </template>
+  <template id="task-fields">
+    <label>Exam<select name="exam_id" required></select></label>
+    <label>Task name<input name="title" placeholder="e.g. Practice recursion" maxlength="100" required></label>
+    <label>Study date<input name="study_date" type="date" required></label>
+    <div class="form-row">
+      <label>Minutes<input name="minutes" type="number" min="5" max="480" required></label>
+      <label>Priority<select name="priority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    </div>
+  </template>
+</body>
+</html>
